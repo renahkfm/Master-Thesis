@@ -1,0 +1,15 @@
+effective_date,action,company_name,ticker,cusip,from_index,to_index,announcement_date,source_url
+2024-10-01,move,Bath & Body Works Inc,BBWI,070830104,SP500,SP600,2024-09-24,https://press.spglobal.com/2024-09-24-Amentum-Set-to-Join-S-P-500-Bath-Body-Works-to-Join-S-P-SmallCap-600
+2024-10-01,remove,Movado Group Inc,MOV,624580106,SP600,,2024-09-24,https://press.spglobal.com/2024-09-24-Amentum-Set-to-Join-S-P-500-Bath-Body-Works-to-Join-S-P-SmallCap-600
+2024-10-01,move,Ensign Group Inc/The,ENSG,29358P101,SP600,SP400,2024-09-26,https://press.spglobal.com/2024-09-26-The-Ensign-Group-Set-to-Join-S-P-MidCap-400-Curbline-Properties-TransMedics-Group-to-Join-S-P-SmallCap-600
+2024-10-01,remove,Southwestern Energy Co,SWN,845467109,SP400,,2024-09-26,https://press.spglobal.com/2024-09-26-The-Ensign-Group-Set-to-Join-S-P-MidCap-400-Curbline-Properties-TransMedics-Group-to-Join-S-P-SmallCap-600
+2024-10-01,add,Curbline Properties,CURB,,,SP600,2024-09-26,https://press.spglobal.com/2024-09-26-The-Ensign-Group-Set-to-Join-S-P-MidCap-400-Curbline-Properties-TransMedics-Group-to-Join-S-P-SmallCap-600
+2024-10-01,add,TransMedics Group,TMDX,,,SP600,2024-09-26,https://press.spglobal.com/2024-09-26-The-Ensign-Group-Set-to-Join-S-P-MidCap-400-Curbline-Properties-TransMedics-Group-to-Join-S-P-SmallCap-600
+2024-10-02,remove,Cross Country Healthcare Inc,CCRN,227483104,SP600,,2024-09-26,https://press.spglobal.com/2024-09-26-The-Ensign-Group-Set-to-Join-S-P-MidCap-400-Curbline-Properties-TransMedics-Group-to-Join-S-P-SmallCap-600
+2024-10-04,add,Crescent Energy,CRGY,,,SP600,2024-10-01,https://press.spglobal.com/2024-10-01-Crescent-Energy-Set-to-Join-S-P-SmallCap-600
+2024-10-04,remove,Perficient Inc,PRFT,71375U101,SP600,,2024-10-01,https://press.spglobal.com/2024-10-01-Crescent-Energy-Set-to-Join-S-P-SmallCap-600
+2024-10-09,add,Hims & Hers Health,HIMS,,,SP600,2024-10-04,https://press.spglobal.com/2024-10-04-Hims-Hers-Health-Set-to-Join-S-P-SmallCap-600
+2024-10-09,remove,Vector Group Ltd,VGR,92240M108,SP600,,2024-10-04,https://press.spglobal.com/2024-10-04-Hims-Hers-Health-Set-to-Join-S-P-SmallCap-600
+2024-10-11,add,DocuSign,DOCU,,,SP400,2024-10-07,https://press.spglobal.com/2024-10-07-DocuSign-Set-to-Join-S-P-MidCap-400-and-MDU-Resources-Group-to-Join-S-P-SmallCap-600
+2024-10-11,move,MDU Resources Group Inc,MDU,552690109,SP400,SP600,2024-10-07,https://press.spglobal.com/2024-10-07-DocuSign-Set-to-Join-S-P-MidCap-400-and-MDU-Resources-Group-to-Join-S-P-SmallCap-600
+2024-10-11,remove,Chuy's Holdings Inc,CHUY,171604101,SP600,,2024-10-07,https://press.spglobal.com/2024-10-07-DocuSign-Set-to-Join-S-P-MidCap-400-and-MDU-Resources-Group-to-Join-S-P-SmallCap-600

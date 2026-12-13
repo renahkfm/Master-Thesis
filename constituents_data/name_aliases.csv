@@ -1,0 +1,9 @@
+alias,ticker,note
+Ford,F,short name of Ford Motor
+News Corp,NWSA,"full name (short name ""News"" is an exception)"
+News Corp,NWS,"full name (short name ""News"" is an exception)"
+Target Corp,TGT,"full name (short name ""Target"" is an exception)"
+Gap Inc,GAP,"full name (short name ""Gap"" is an exception)"
+Dow Inc,DOW,"full name (short name ""Dow"" is an exception)"
+Nasdaq Inc,NDAQ,full name (short name 'Nasdaq' is an exception: index/exchange)
+Williams Companies,WMB,"full name (short name 'Williams' is an exception: Williams %R indicator, persons)"
