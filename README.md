@@ -1,4 +1,4 @@
-# The Finfluencer Footprint on Stocks: Evidence from YouTube Shorts
+# Following the Attention? Finfluencer YouTube Shorts and Stock Market Activity
 
 Code of the master thesis by Renah Kaufmann (MSc in Business Analytics,
 Catolica Lisbon School of Business & Economics; supervisor: Filipa Reis).
@@ -35,17 +35,17 @@ All scripts are run from the repository folder.
 
 ## Order of the scripts
 
-**1. Stock universe (thesis Section 5.1, Appendix C)**
+**1. Stock universe (thesis Section 3.1, Appendix C)**
 1. `sp1500_constituents.py` - S&P 1500 constituents on 15 Oct 2024 (SEC N-PORT + index changes)
 2. `link_constituents_crsp.py` - link to CRSP identifiers (needs CRSP Names file from WRDS)
 
-**2. Finding channels and collecting videos (Section 5.2)**
+**2. Finding channels and collecting videos (Section 3.2)**
 3. `channel_candidates.py` - keyword search, channel data and complete upload lists
 4. `search_diagnostics.py` - tests of the YouTube search (depth and stability)
 5. `truncation_check.py` - channels whose upload list was cut off
 6. `short_aspect_ratio.py` - aspect ratio of videos up to 180 seconds (definition of a Short)
 
-**3. Selecting finfluencer channels (Section 5.2, Appendix B)**
+**3. Selecting finfluencer channels (Section 3.2, Appendices A and B)**
 7. `mention_matching.py` - automatic stock-mention rule (also used for condition 3)
 8. `mention_review_prep.py` - review of frequent matches for the exception list
 9. `c3_check.py` - condition 3: at least one S&P 1500 mention
@@ -55,11 +55,11 @@ All scripts are run from the repository folder.
 13. `recollect_truncated.py` - re-collection of cut-off channels of the final sample
 14. `self_consistency_sample.py` - sample for the self-consistency recode
 
-**4. Hand check of the stock-mention rule (Section 5.2, Appendix A)**
+**4. Hand check of the stock-mention rule (Section 3.2, Appendix A)**
 15. `mention_check_final.py` - draws the 400 Shorts for the hand check
 16. `mention_check_eval.py` - evaluates the hand check
 
-**5. Panel, estimation and figures (Sections 5.3-6.5)**
+**5. Panel, estimation and figures (Sections 3.3-3.6 and 4.1-4.5, Appendices E-H)**
 17. `final_panel.py` - stock x trading-day panel with all variables
 18. `regressions_main.R` - main models, robustness checks R1-R6, additional analyses A1-A4, event path
 19. `main_table.R` - full coefficient table of the main models (Appendix E)
@@ -69,9 +69,14 @@ All scripts are run from the repository folder.
 `pilot_panel.py`, `power_mde.R`, `timing_shares.py`, `event_by_timing.py`,
 `preliminary_comparison.py`, `mention_check_sample.py`
 
-**7. Second search round (described in Section 5.2, not part of the final sample)**
+**7. Second search round (described in Section 3.2, not part of the final sample)**
 `stock_search_pilot.py`, `stock_search_pilot_channels.py`, `stock_search_full.py`,
 `channel_stats.py`, `new_channel_uploads.py`
+
+## Note on section numbers
+
+The section numbers in this README refer to the submitted thesis. Section
+numbers in the comments of some scripts refer to an earlier draft.
 
 ## Note on characters
 
