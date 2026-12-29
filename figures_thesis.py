@@ -11,6 +11,8 @@
 # Every figure is saved as PDF (for LaTeX) and PNG (preview).
 #
 # Tools: pandas, math, matplotlib (as in Introduction to Programming).
+# 27 Dec 2026: main estimate highlighted and zero line emphasised in the
+# robustness figure (supervisor feedback of 21 Dec 2026).
 # Run from 02_Code. ASCII only.
 # =============================================================================
 
@@ -21,6 +23,7 @@ import matplotlib.pyplot as plt
 
 BLUE = "#257de0"     # series colour (same as the event-path figure)
 GREY = "#666666"     # reference lines and axis text
+DARK = "#0b2f63"     # main estimate in the robustness figure (added 27 Dec 2026)
 TEXT = "#191919"     # titles and labels
 
 plt.rcParams["font.family"] = "serif"   # close to the LaTeX text font
@@ -189,7 +192,15 @@ for i, p in enumerate(days["permno"]):
 
 fig, ax = plt.subplots(figsize=(6.3, 3.6))
 positions = list(range(len(names)))[::-1]
-ax.barh(positions, list(days["d_short"]), color=BLUE, height=0.65)
+# NVIDIA and Tesla in the darker colour: together they account for 28.4% of
+# all mentions in the panel (section 6.1); added 28 Dec 2026
+colours = []
+for n in names:
+    if n in ["NVIDIA", "Tesla"]:
+        colours.append(DARK)
+    else:
+        colours.append(BLUE)
+ax.barh(positions, list(days["d_short"]), color=colours, height=0.65)
 ax.set_yticks(positions)
 ax.set_yticklabels(names, color=TEXT)
 ax.set_xlabel("Number of trading days with at least one Short", color=TEXT)
@@ -231,9 +242,20 @@ for ax, (o, title, xlabel) in zip([axes[0][0], axes[0][1], axes[1][0], axes[1][1
         low, high = b - 1.96 * se, b + 1.96 * se
         if "volume" in o:
             b, low, high = [100 * (math.exp(x) - 1) for x in (b, low, high)]
-        ax.plot([low, high], [pos, pos], color=BLUE, linewidth=1.5)
-        ax.plot([b], [pos], color=BLUE, marker="o", markersize=4)
-    ax.plot([0, 0], [-0.5, len(specs) - 0.5], color=GREY, linewidth=0.8)
+        # the main model is drawn in a darker colour and with a larger marker,
+        # the robustness checks in the usual blue
+        if label == "Main model":
+            colour, size = DARK, 6
+            main_estimate = b
+        else:
+            colour, size = BLUE, 4
+        ax.plot([low, high], [pos, pos], color=colour, linewidth=1.5)
+        ax.plot([b], [pos], color=colour, marker="o", markersize=size)
+    # dotted vertical line at the main estimate, to compare the checks with it
+    ax.plot([main_estimate, main_estimate], [-0.5, len(specs) - 0.5],
+            color=DARK, linewidth=0.8, linestyle=":")
+    # zero line (no difference to other days) in black, so it stands out
+    ax.plot([0, 0], [-0.5, len(specs) - 0.5], color="black", linewidth=1.2)
     ax.set_ylim(-0.5, len(specs) - 0.5)
     ax.set_title(title, color=TEXT, fontsize=9, loc="left")
     ax.set_xlabel(xlabel, color=TEXT)

@@ -72,7 +72,10 @@ TEXT = "#191919"     # titles and labels
 plt.rcParams["font.family"] = "serif"   # close to the LaTeX text font
 plt.rcParams["font.size"] = 9
 
-fig, axes = plt.subplots(1, 2, figsize=(6.3, 2.6))
+# 27 Dec 2026: panels stacked on top of each other (larger and easier to read),
+# days before the Short shaded and the day of the Short labelled
+# (supervisor feedback of 21 Dec 2026)
+fig, axes = plt.subplots(2, 1, figsize=(6.3, 5.2))
 
 panels = [
     (axes[0], k_vol, vol_est, vol_low, vol_high, "A. Abnormal volume", "Difference in turnover (%)"),
@@ -90,11 +93,18 @@ for ax, k, est, low, high, title, ylabel in panels:
     y_min = min(low) - 0.1 * (max(high) - min(low))
     y_max = max(high) + 0.1 * (max(high) - min(low))
     ax.plot([0, 0], [y_min, y_max], color=GREY, linewidth=0.8, linestyle="--")
+    # light grey area for the days before the Short (k = -5 ... -1)
+    ax.fill_between([-5.5, -0.5], [y_min, y_min], [y_max, y_max], color=GREY,
+                    alpha=0.08, linewidth=0)
+    ax.text(-3, y_max - 0.06 * (y_max - y_min), "Before the Short", ha="center",
+            va="top", color=GREY)
+    ax.text(0.1, y_max - 0.06 * (y_max - y_min), "Day of the Short (t)", ha="left",
+            va="top", color=GREY)
     ax.set_ylim(y_min, y_max)
     ax.set_xlim(-5.5, 5.5)
     ax.set_xticks(range(-5, 6))
     ax.set_title(title, color=TEXT, fontsize=9, loc="left")
-    ax.set_xlabel("Trading day relative to the Short", color=TEXT)
+    ax.set_xlabel("Trading day relative to the day of the Short (t)", color=TEXT)
     ax.set_ylabel(ylabel, color=TEXT)
     # recessive axes: remove the top and right frame lines
     ax.spines["top"].set_visible(False)
