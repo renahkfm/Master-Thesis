@@ -201,6 +201,10 @@ for n in names:
     else:
         colours.append(BLUE)
 ax.barh(positions, list(days["d_short"]), color=colours, height=0.65)
+# legend (added 2 Jan 2027): two bars of length 0 (not visible), only for the colours
+ax.barh([0], [0], color=DARK, label="Tesla and NVIDIA (28.4% of all mentions)")
+ax.barh([0], [0], color=BLUE, label="Other stocks")
+ax.legend(loc="lower right", frameon=False, labelcolor=TEXT)
 ax.set_yticks(positions)
 ax.set_yticklabels(names, color=TEXT)
 ax.set_xlabel("Number of trading days with at least one Short", color=TEXT)
